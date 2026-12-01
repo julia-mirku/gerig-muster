@@ -1162,5 +1162,10 @@ const zs=document.getElementById('zitate');if(zs){const all=[...zs.querySelector
   zoe.forEach(z=>tag(z,'Zöliakie'));gf.forEach(z=>tag(z,'isst glutenfrei'));
   [...gf,...zoe].reverse().forEach(z=>zs.prepend(z));upd('zitate')}
 })();</script>
+<script id="rad-01-12">/* Rad/Trackpad (01.12): Bänder #regal #jahre #zitate blättern nur bei waagrechter Geste; senkrechter Anteil geht immer an die Seite */
+(function(){['regal','jahre','zitate'].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+el.addEventListener('wheel',function(e){if(e.ctrlKey)return;var dx=e.deltaX,dy=e.deltaY,k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
+var voll=el.scrollWidth-el.clientWidth>2;if(voll&&Math.abs(dx)>=Math.abs(dy))return;
+if(!dy){if(!voll)e.preventDefault();return}e.preventDefault();window.scrollBy({top:dy*k,left:0,behavior:'instant'})},{passive:false})})})();</script>
 </body>
 </html>
