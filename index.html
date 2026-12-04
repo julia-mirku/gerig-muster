@@ -1080,9 +1080,6 @@ window.__fy=scrollY;addEventListener('scroll',()=>{const f=$('.paketfab'),y=scro
 </script>
 <!-- OLD/NEW (Julia 29.11): «все принимаем, но с переключателем». OLD = Seite wie bisher, NEW nur mit ?v=new -->
 <style id="oldnew-29-11">
-.vschalter{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:150;display:flex;gap:2px;padding:3px;border-radius:999px;background:#2a1a10;box-shadow:0 10px 26px -10px rgba(0,0,0,.5);font:700 12px/1 Cabin,CabinFB,system-ui,sans-serif;letter-spacing:.06em}
-.vschalter a{padding:8px 12px;border-radius:999px;color:#F3E7D8;text-decoration:none}
-.vschalter a.an{background:var(--gold);color:#2a1a10}
 .nv .versand .countdown{display:inline;gap:0}.nv .countdown b{font-weight:800}
 .nv .starter{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 14px 30px -24px rgba(58,35,23,.55)}
 .nv .starter .imgs{display:flex}.nv .starter .imgs img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px}.nv .starter .imgs img:first-child{margin-left:0}
@@ -1105,14 +1102,10 @@ window.__fy=scrollY;addEventListener('scroll',()=>{const f=$('.paketfab'),y=scro
 .nv .wann{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--creme);font-size:13.5px;color:var(--kruste2)}
 .nv .wann b{color:var(--kruste)}.nv .wann .pf{color:var(--rot);font-weight:700}
 .nv .zitat .zl{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:#FBEDE0;color:var(--rot2)}
-body.paketauf .vschalter,body.menu .vschalter,.lb.auf~.vschalter{display:none}
-@media (max-width:767px){.vschalter{left:12px}.nv .starter{gap:10px}.nv .starter .btn{width:100%;justify-content:center}}
+@media (max-width:767px){.nv .starter{gap:10px}.nv .starter .btn{width:100%;justify-content:center}}
 </style>
 <script>(function(){
-const NEW=new URLSearchParams(location.search).get('v')==='new';
-const u=n=>{const p=new URLSearchParams(location.search);n?p.set('v','new'):p.delete('v');const s=p.toString();return location.pathname+(s?'?'+s:'')+location.hash};
-/* Julia 04.12: kein OLD/NEW-Schalter mehr (überall entfernt) */
-if(!NEW)return;
+/* Julia 04.12: neue Version (29.11) ist jetzt die Hauptversion, für alle ohne ?v=new */
 document.documentElement.classList.add('nv');
 const pad=n=>String(n).padStart(2,'0');
 /* Bestellschluss für Montag: Freitag 16.00 (laut Gerig-Versandseite) */
