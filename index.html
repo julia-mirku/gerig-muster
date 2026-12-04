@@ -557,6 +557,8 @@ main>section[id],body>section[id]{scroll-margin-top:84px}
 header.top{background:var(--mehl);backdrop-filter:none;-webkit-backdrop-filter:none}
 /* Ganze Seite 1–2 Stufen weniger hell (Julia 25.11): eine gemeinsame Schicht über allem = brightness(.96), Klicks gehen durch */
 body::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.04);pointer-events:none;z-index:2147483647}
+/* iPhone (Kendall 04.12): oben unter der Uhr darf nichts durchscheinen – die 4%-Schicht lässt die oberste Zeile frei, Safari färbt dann nach der dichten Kopfzeile */
+@media (max-width:767px){body::after{top:1px}}
 /* Startbild oben: weicher Übergang von der hellen Kopfzeile ins Brotfoto (Julia 28.11) */
 .heroA .bg::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--mehl) 0%,rgba(255,252,245,.62) 28%,rgba(255,252,245,.22) 62%,rgba(255,252,245,0) 100%)}
 @media (max-width:767px){.heroA .bg::before{height:44px}}
@@ -1104,6 +1106,7 @@ window.__fy=scrollY;addEventListener('scroll',()=>{const f=$('.paketfab'),y=scro
 .nv .wann b{color:var(--kruste)}.nv .wann .pf{color:var(--rot);font-weight:700}
 .nv .zitat .zl{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:#FBEDE0;color:var(--rot2)}
 body.paketauf .vschalter,body.menu .vschalter,.lb.auf~.vschalter{display:none}
+.vschalter.imbalken{position:static;width:max-content;margin:6px auto 0;box-shadow:none;background:rgba(0,0,0,.28)}
 @media (max-width:767px){.vschalter{left:12px}.nv .starter{gap:10px}.nv .starter .btn{width:100%;justify-content:center}}
 </style>
 <script>(function(){
@@ -1111,6 +1114,8 @@ const NEW=new URLSearchParams(location.search).get('v')==='new';
 const u=n=>{const p=new URLSearchParams(location.search);n?p.set('v','new'):p.delete('v');const s=p.toString();return location.pathname+(s?'?'+s:'')+location.hash};
 const sw=document.createElement('div');sw.className='vschalter';sw.setAttribute('aria-label','Version');
 sw.innerHTML=`<a href="${u(false)}" class="${NEW?'':'an'}">OLD</a><a href="${u(true)}" class="${NEW?'an':''}">NEW</a>`;document.body.appendChild(sw);
+/* Telefon (Kendall 04.12): Schalter deckt unten Telefon und Öffnungszeiten – am Telefon sitzt er in der Entwurf-Zeile oben */
+sw.addEventListener('click',e=>e.stopPropagation());const mq=matchMedia('(max-width:767px)'),dr=document.getElementById('draft');const pl=()=>{if(mq.matches&&dr){dr.appendChild(sw);sw.classList.add('imbalken')}else{document.body.appendChild(sw);sw.classList.remove('imbalken')}};pl();mq.addEventListener?mq.addEventListener('change',pl):mq.addListener(pl);
 if(!NEW)return;
 document.documentElement.classList.add('nv');
 const pad=n=>String(n).padStart(2,'0');
