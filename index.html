@@ -40,11 +40,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1,h2,h3,.serif{font-family:Alegreya,AlegreyaFB,serif;letter-spacing:-.005em}
 .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
 
-/* Plakette Entwurf */
-.draft{background:var(--kruste);color:var(--kraft2);font-size:13px;text-align:center;padding:7px 16px;line-height:1.35}
-.draft b{color:var(--goldhell);font-weight:600}
-/* Julia 01.12: Umzug auf die bestehende Adresse – eigene Zeile, auch am Telefon der volle Satz */
-.draft .uz{display:block}
 
 /* Header */
 header.top{position:sticky;top:0;z-index:50;background:rgba(255,252,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(58,35,23,.07)}
@@ -428,7 +423,6 @@ body.menu .mmenu{transform:none}
 /* Telefon */
 @media (max-width:767px){
   .wrap{width:calc(100% - 32px)}
-  .draft{font-size:12px;padding:6px 12px}
   .top .wrap{height:58px}
   .brand .n{font-size:21px}.brand .s{font-size:10px}.brand img{width:28px}
   .paketbtn .t{display:none}.paketbtn{padding:9px 12px}
@@ -590,7 +584,7 @@ body::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.04);pointer
 /* Prüfung 26.11: Pfeile der Ladenreihe liegen nicht auf dem «+» */
 @media (min-width:768px) and (max-width:1400px){.regalwrap .pfeil{width:34px;height:34px}.regalwrap .pfeil svg{width:18px;height:18px}}
 </style>
-<style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style><style id="texte-26-11">
+<style id="texte-26-11">
 /* Julia 25.11: «Tippen Sie …» am Handy, «Wählen Sie …» am Computer */
 .pc{display:none}
 @media (hover:hover) and (pointer:fine){.pc{display:inline}.tp{display:none}}
@@ -704,9 +698,8 @@ html:has(body.paketauf),html:has(#lb.auf){overflow:hidden}
 body.paketauf{overflow:hidden}
 .paket .liste,.paket{overscroll-behavior:contain}
 </style>
-</head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
 <body>
-<div class="draft" id="draft" data-jr onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')">Website-Entwurf von <b><a class="jr-link" href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht – Bestellen und Bezahlen sind noch nicht aktiv. <span class="uz">Gefällt Ihnen der Entwurf? Haben Sie schon eine Website, setzen wir ihn auf Wunsch auf Ihre bestehende Adresse – der Link bleibt gleich, nur das Aussehen ändert sich.</span></div>
 
 <header class="top">
   <div class="wrap">
@@ -927,7 +920,7 @@ body.paketauf{overflow:hidden}
   <div class="wrap"><div class="nlband fade"><div class="nltx"><b>Gesunde News und Tipps für Sie.</b><span>Verpassen Sie nicht unsere Saisonspezialitäten und Angebote.</span></div><a class="btn rot" href="https://seu2.cleverreach.com/f/149025-148921/" target="_blank" rel="noopener">Newsletter abonnieren</a></div></div>
 </section>
 </main>
-<footer><div class="wrap"><img decoding="async" src="img/logo_g.png" alt=""><span>Bäckerei-Konditorei Gerig GmbH · Dorfstrasse 26 · 9104 Waldstatt</span><span>Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</span></div></footer>
+<footer><div class="wrap"><img decoding="async" src="img/logo_g.png" alt=""><span>Bäckerei-Konditorei Gerig GmbH · Dorfstrasse 26 · 9104 Waldstatt</span><span class="jr-fuss">Website von <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a> · <a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Besuchen Sie unsere Website</a></span></div></footer>
 
 <!-- Paket -->
 <div class="schleier" data-zu></div>
